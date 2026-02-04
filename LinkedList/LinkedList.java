@@ -1,4 +1,4 @@
-import javax.sound.midi.SysexMessage;
+// import javax.sound.midi.SysexMessage;
 
 public class LinkedList {
     // node structure
@@ -155,8 +155,61 @@ public class LinkedList {
         return helper(head, key);
     }
 
+    // Reverse LinkedList
+    public void reverse() {
+        Node prev = null;
+        Node curr = tail = head;
+        Node next;
 
-    
+        while (curr != null) {
+            next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        head = prev;
+    }
+
+    // Remove nth node from last
+    public void removeNthNodeFromLast(int n) {
+        int sz = 0;
+        Node temp = head;
+        while (temp != null) {
+            temp = temp.next;
+            sz++;
+        }
+
+        // if n==size of linkedlist
+        if (n == sz) {
+            head = head.next;
+            return;
+        }
+
+        int i = 1;
+        Node prev = head;
+        while (i < sz - n) {
+            prev = prev.next;
+            i++;
+        }
+
+        prev.next = prev.next.next;
+        return;
+    }
+
+    // check cycle is exist in linkked list or not
+    public boolean isCycle() {
+        Node slow = head;
+        Node fast = head;
+        while (fast != null && fast.next != null) {
+            slow = slow.next;
+            fast = fast.next.next;
+            if (slow == fast) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // print linked list
     public void print() {
         if (head == null) {
@@ -183,19 +236,24 @@ public class LinkedList {
         ll.add(2, 9);
         ll.print();
 
-        ll.removeFirst();
+        // ll.removeFirst();
+        // ll.print();
+
+        // ll.removeLast();
+        // ll.print();
+
+        // System.out.println("Size of linkedlist: " + size);
+
+        // System.out.println(ll.iterativeSearch(9));
+        // System.out.println(ll.iterativeSearch(10));
+
+        // System.out.println(ll.recursiveSearch(9));
+        // System.out.println(ll.recursiveSearch(10));
+
+        // ll.print();
+        // ll.reverse();
+        ll.removeNthNodeFromLast(3);
         ll.print();
-
-        ll.removeLast();
-        ll.print();
-
-        System.out.println("Size of linkedlist: " + size);
-
-        System.out.println(ll.iterativeSearch(9));
-        System.out.println(ll.iterativeSearch(10));
-
-        System.out.println(ll.recursiveSearch(9));
-        System.out.println(ll.recursiveSearch(10));
 
     }
 }
